@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.K Knitwear Club | Polyester &amp; Knitted Fabric Manufacturer in Ludhiana</title>
+<meta name="description" content="K.K Knitwear Club, Ludhiana — B2B manufacturer of Polyester Fabric, Knitted Fabric, Sportswear Fabric, Terry Fabric and Dot Knit Fabrics since 1990. GST verified. Bulk fabric supply for garment manufacturers, apparel brands, export houses and wholesalers.">
+<meta name="keywords" content="polyester fabric manufacturer Ludhiana, knitted fabric supplier, sportswear fabric, terry fabric, dot knit fabric, bon patti, mesh fabric, K.K Knitwear Club">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* ============================================================
+   K.K KNITWEAR CLUB — DESIGN TOKENS
+   Palette: deep industrial navy + warm brass accent.
+   Chosen to read as "established manufacturer", not fashion retail.
+   ============================================================ */
+:root{
+  --navy-900:#0b1220;
+  --navy-800:#101a2e;
+  --navy-700:#16233d;
+  --navy-600:#1e3050;
+  --brass:#c8952f;
+  --brass-light:#e2b558;
+  --brass-soft:rgba(200,149,47,.12);
+  --ink:#111927;
+  --body:#4a5567;
+  --muted:#79839a;
+  --line:#e4e8ef;
+  --surface:#ffffff;
+  --surface-2:#f6f8fb;
+  --surface-3:#eef2f7;
+  --radius:14px;
+  --radius-lg:22px;
+  --shadow-sm:0 2px 8px rgba(16,26,46,.06);
+  --shadow:0 12px 34px rgba(16,26,46,.10);
+  --shadow-lg:0 26px 70px rgba(16,26,46,.18);
+  --container:1240px;
+  --ease:cubic-bezier(.22,.75,.25,1);
+  /* Display face reserved for hero + section headlines only. The heritage
+     of a 1990 firm reads better in a serif; the UI stays sans throughout. */
+  --display:'Fraunces','Sora',Georgia,serif;
+  --ui:'Sora',sans-serif;
+  /* Vertical rhythm — generous, so the imagery is given room to carry. */
+  --gap-sec:140px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--body);background:var(--surface);
+  line-height:1.7;font-size:16.5px;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--ui);color:var(--ink);line-height:1.18;letter-spacing:-.02em;font-weight:700}
+/* Headlines carry the serif; sub-heads and UI labels stay in Sora. */
+h1,.sec-head h2,.display{
+  font-family:var(--display);font-weight:400;font-optical-sizing:auto;
+  letter-spacing:-.025em;line-height:1.08;
+}
+::selection{background:var(--brass);color:#fff}
+
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:26px}
+.section{padding:var(--gap-sec) 0;position:relative}
+.section--tint{background:var(--surface-2)}
+
+/* Hairline seam between adjacent light sections — keeps the page reading
+   as a sequence of chapters rather than one long scroll. */
+.section--tint + .section::before,
+.section + .section--tint::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(var(--container),calc(100% - 52px));height:1px;background:var(--line);
+}
+
+/* ---------- Section heading ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass);opacity:.55}
+.sec-head.center .eyebrow::after{content:"";width:34px;height:1px;background:var(--brass);opacity:.55}
+.eyebrow i{font-size:11px}
+
+.sec-head{max-width:760px;margin-bottom:72px;position:relative}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin-bottom:20px}
+.sec-head p{font-size:1.07rem;color:var(--body);max-width:640px}
+.sec-head.center p{margin-inline:auto}
+
+/* Oversized chapter numeral behind the heading — editorial, quiet.
+   Kept at z-index 0 (not -1) so it is not painted behind a tinted
+   section's own background; the heading content sits above it. */
+.sec-head>*{position:relative;z-index:1}
+.sec-head[data-index]::before{
+  content:attr(data-index);position:absolute;top:-.42em;left:-.06em;z-index:0;
+  font-family:var(--display);font-size:clamp(6rem,13vw,10.5rem);font-weight:300;
+  line-height:1;color:var(--ink);opacity:.045;pointer-events:none;letter-spacing:-.05em;
+}
+.sec-head.center[data-index]::before{left:50%;transform:translateX(-50%)}
+.why .sec-head[data-index]::before{color:#fff;opacity:.07}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:.95rem;
+  padding:14px 28px;border-radius:100px;border:1.5px solid transparent;
+  cursor:pointer;transition:all .28s var(--ease);white-space:nowrap;
+}
+.btn-primary{background:var(--brass);color:#fff;box-shadow:0 10px 26px rgba(200,149,47,.32)}
+.btn-primary:hover{background:var(--brass-light);transform:translateY(-2px);box-shadow:0 16px 34px rgba(200,149,47,.42)}
+.btn-ghost{border-color:rgba(255,255,255,.32);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--navy-900);border-color:#fff}
+.btn-dark{background:var(--navy-800);color:#fff}
+.btn-dark:hover{background:var(--navy-600);transform:translateY(-2px)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--brass);color:var(--brass)}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 10px 26px rgba(37,211,102,.3)}
+.btn-wa:hover{background:#1eb959;transform:translateY(-2px)}
+
+/* ============================================================
+   TOP UTILITY BAR
+   ============================================================ */
+.topbar{background:var(--navy-900);color:rgba(255,255,255,.72);font-size:.82rem;padding:9px 0}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar-left{display:flex;gap:24px;flex-wrap:wrap}
+.topbar span i{color:var(--brass);margin-right:7px}
+.topbar-right{display:flex;gap:18px;align-items:center}
+.topbar a:hover{color:#fff}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.header.scrolled{box-shadow:var(--shadow-sm)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0}
+
+.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}
+.brand-mark{
+  width:48px;height:48px;border-radius:13px;flex-shrink:0;
+  background:linear-gradient(140deg,var(--navy-700),var(--navy-900));
+  display:grid;place-items:center;color:var(--brass);
+  font-family:'Sora',sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:-.03em;
+  box-shadow:var(--shadow-sm);
+}
+/* PLACEHOLDER: replace the .brand-mark div with the real K.K logo, e.g.
+   <img src="images/logo.png" alt="K.K Knitwear Club" class="brand-mark" style="object-fit:contain;background:#fff"> */
+.brand-text b{display:block;font-family:'Sora',sans-serif;font-size:1.08rem;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-.02em}
+.brand-text small{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{
+  font-size:.93rem;font-weight:500;color:var(--ink);padding:9px 15px;border-radius:8px;
+  transition:.22s var(--ease);position:relative;
+}
+.nav-links a:hover{color:var(--brass);background:var(--brass-soft)}
+.nav-links a.active{color:var(--brass)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.nav-cta .btn{padding:12px 22px;font-size:.9rem}
+
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:1.15rem;cursor:pointer}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;background:var(--navy-900);color:#fff;overflow:hidden;padding:76px 0 0;min-height:92vh;display:flex;flex-direction:column;justify-content:center}
+.hero::before{
+  /* Hero backdrop: the company's own fabric store, held at low opacity. */
+  content:"";position:absolute;inset:0;
+  background:url('assets/warehouse.webp') center/cover no-repeat;
+  opacity:.20;filter:grayscale(.5);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,var(--navy-900) 22%,rgba(11,18,32,.86) 55%,rgba(11,18,32,.62) 100%);
+}
+.hero .container{position:relative;z-index:2}
+/* minmax(0,…) on the copy column: without it the stats row's min-content
+   width wins the fr negotiation and starves the image column. */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);gap:64px;align-items:center;padding-bottom:52px}
+
+/* Fine woven grain over the hero photograph — reads as textile, not noise. */
+.hero-grain{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);
+}
+/* The founding year, set very large and very quiet behind the headline. */
+.hero-year{
+  position:absolute;right:-2%;top:6%;z-index:1;pointer-events:none;user-select:none;
+  font-family:var(--display);font-size:clamp(11rem,26vw,24rem);font-weight:300;
+  line-height:.8;color:#fff;opacity:.028;letter-spacing:-.06em;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:12px;font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass-light);padding:0;margin-bottom:30px;background:none;border:0;
+}
+.hero-badge::after{content:"";width:52px;height:1px;background:rgba(200,149,47,.5)}
+
+.hero h1{font-size:clamp(2.35rem,4.1vw,3.55rem);color:#fff;margin-bottom:24px;font-weight:300}
+/* No nowrap here — at large sizes the phrase is wider than its column
+   and would run under the image. It wraps like any other text. */
+.hero h1 em{font-style:italic;font-weight:400;color:var(--brass-light);position:relative}
+.hero h1{text-wrap:balance}
+.hero-lead{font-size:1.08rem;color:rgba(255,255,255,.72);max-width:520px;margin-bottom:34px;line-height:1.72}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 20px;border-top:1px solid rgba(255,255,255,.13);padding-top:34px;max-width:640px}
+.hero-stats>div{position:relative}
+.hero-stats>div+div{padding-left:20px}
+.hero-stats>div+div::before{content:"";position:absolute;left:0;top:2px;bottom:6px;width:1px;background:rgba(255,255,255,.10)}
+.hero-stats .num{font-family:var(--display);font-size:1.95rem;font-weight:400;color:#fff;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.hero-stats .num span{color:var(--brass-light)}
+.hero-stats .lbl{font-size:.72rem;color:rgba(255,255,255,.52);margin-top:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:500}
+
+/* Hero visual — image sits inside an offset brass rule, gallery-style.
+   Width is capped against viewport height so the 4:5 frame can never
+   grow tall enough to push the hero past a single screen. */
+.hero-visual{position:relative;width:100%;max-width:calc(62vh * 0.8);justify-self:end}
+.hero-visual::before{
+  content:"";position:absolute;inset:22px -22px -22px 22px;
+  border:1px solid rgba(200,149,47,.42);border-radius:var(--radius-lg);z-index:0;
+}
+.hero-frame{
+  position:relative;z-index:1;
+  border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  aspect-ratio:4/5;background:var(--navy-700);
+}
+.hero-frame img{width:100%;height:100%;object-fit:cover}
+.hero-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(200deg,rgba(11,18,32,.06),rgba(11,18,32,.42));
+}
+
+/* Scroll cue */
+.hero-cue{
+  position:relative;z-index:2;display:flex;align-items:center;gap:14px;justify-content:center;
+  padding-bottom:26px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.42);font-weight:600;
+}
+.hero-cue .line{width:1px;height:38px;background:linear-gradient(rgba(200,149,47,.7),transparent);position:relative;overflow:hidden}
+@keyframes cueRun{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.hero-cue .line::after{content:"";position:absolute;inset:0;background:var(--brass-light);animation:cueRun 2.2s var(--ease) infinite}
+
+/* Product name ticker across the base of the hero — states the range at a
+   glance without another block of copy. */
+.ticker{
+  position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.10);
+  background:rgba(8,13,24,.5);overflow:hidden;padding:16px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.ticker-track{display:flex;width:max-content;animation:tickerRun 46s linear infinite}
+.hero:hover .ticker-track{animation-play-state:paused}
+@keyframes tickerRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker span{
+  display:inline-flex;align-items:center;gap:34px;padding-right:34px;
+  font-family:var(--ui);font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.46);white-space:nowrap;
+}
+.ticker span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);opacity:.75}
+.hero-float{
+  position:absolute;left:-26px;bottom:36px;background:#fff;color:var(--ink);
+  border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:14px;max-width:260px;
+}
+.hero-float i{width:42px;height:42px;border-radius:11px;background:var(--brass-soft);color:var(--brass);display:grid;place-items:center;font-size:1.05rem;flex-shrink:0}
+.hero-float b{display:block;font-family:'Sora',sans-serif;font-size:.95rem;color:var(--ink)}
+.hero-float small{font-size:.78rem;color:var(--muted)}
+
+/* ---------- Trust strip ---------- */
+.trustbar{background:var(--navy-800);border-top:1px solid rgba(255,255,255,.07);padding:28px 0}
+.trustbar .container{display:flex;justify-content:center;gap:18px 54px;flex-wrap:wrap}
+.trustbar span{
+  display:flex;align-items:center;gap:11px;color:rgba(255,255,255,.58);
+  font-family:var(--ui);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+}
+.trustbar i{color:var(--brass);font-size:.85rem}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:96px;align-items:center}
+.about-media{position:relative}
+/* Offset rule behind the photograph — the same gallery framing as the hero. */
+.about-media::before{
+  content:"";position:absolute;inset:-24px 24px 24px -24px;
+  border:1px solid rgba(200,149,47,.45);border-radius:var(--radius-lg);z-index:0;
+}
+.about-media img{
+  position:relative;z-index:1;
+  border-radius:var(--radius-lg);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%;
+}
+.about-media .stack{
+  position:absolute;right:-38px;bottom:-42px;width:52%;z-index:2;
+  border:8px solid #fff;border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);aspect-ratio:1/1;object-fit:cover;
+}
+/* Founding year set as a serif numeral plate rather than a badge. */
+.since-chip{
+  position:absolute;left:-30px;top:34px;z-index:3;background:var(--navy-900);color:#fff;
+  border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-lg);text-align:center;
+  border:1px solid rgba(200,149,47,.35);
+}
+.since-chip b{display:block;font-family:var(--display);font-weight:400;font-size:2rem;line-height:1;color:var(--brass-light);letter-spacing:-.03em}
+.since-chip small{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600;display:block;margin-top:8px}
+
+.about-text p{margin-bottom:18px}
+.about-points{display:grid;gap:14px;margin:28px 0 32px}
+.about-points li{display:flex;gap:13px;align-items:flex-start;font-size:.98rem;color:var(--ink);font-weight:500}
+.about-points i{color:var(--brass);margin-top:5px}
+
+.founder{
+  display:flex;gap:16px;align-items:center;background:var(--surface-2);
+  border-left:3px solid var(--brass);border-radius:0 var(--radius) var(--radius) 0;padding:20px 22px;
+}
+.founder img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.founder b{display:block;font-family:'Sora',sans-serif;color:var(--ink);font-size:1rem}
+.founder small{color:var(--muted);font-size:.85rem}
+
+/* ============================================================
+   COMPANY FACTSHEET
+   ============================================================ */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.fact{background:#fff;padding:38px 32px;transition:background .25s}
+.fact:hover{background:var(--surface-2)}
+.fact i{color:var(--brass);font-size:1.1rem;margin-bottom:22px;display:block}
+.fact .k{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.fact .v{font-family:var(--display);font-size:1.24rem;color:var(--ink);font-weight:400;line-height:1.3;letter-spacing:-.02em}
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+.filters{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;margin-bottom:64px;border-bottom:1px solid var(--line);padding-bottom:0}
+.filters button{
+  font-family:var(--ui);font-size:.82rem;font-weight:600;color:var(--muted);
+  background:none;border:0;border-bottom:2px solid transparent;padding:0 2px 16px;cursor:pointer;
+  transition:.28s var(--ease);letter-spacing:.1em;text-transform:uppercase;
+}
+.filters button:hover{color:var(--ink)}
+.filters button.on{color:var(--ink);border-bottom-color:var(--brass)}
+
+/* Image-led cards: the fabric does the talking, the type stays quiet. */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:56px 34px}
+.card{
+  background:none;border:0;border-radius:0;overflow:visible;
+  transition:transform .45s var(--ease);
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-7px);box-shadow:none}
+.card-img{
+  position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--surface-3);
+  border-radius:var(--radius);margin-bottom:22px;
+}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .card-img img{transform:scale(1.06)}
+/* Index numeral, bottom-right of the image */
+.card-img .idx{
+  position:absolute;right:16px;bottom:12px;z-index:3;
+  font-family:var(--display);font-size:2.5rem;font-weight:300;line-height:1;
+  color:#fff;opacity:.5;letter-spacing:-.04em;transition:opacity .4s var(--ease);
+}
+.card:hover .card-img .idx{opacity:.85}
+.card-tag{
+  position:absolute;top:16px;left:16px;z-index:3;background:none;backdrop-filter:none;
+  color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  padding:0;border-radius:0;text-shadow:0 1px 8px rgba(11,18,32,.6);
+}
+.card-body{padding:0;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-family:var(--display);font-weight:400;font-size:1.42rem;margin-bottom:11px;letter-spacing:-.02em}
+.card-body p{font-size:.93rem;color:var(--body);margin-bottom:16px;flex:1}
+/* Specs read as a caption line rather than a row of tags. */
+.card-specs{display:flex;flex-wrap:wrap;gap:0 10px;margin-bottom:18px}
+.card-specs span{
+  font-size:.72rem;font-weight:600;color:var(--muted);background:none;border:0;padding:0;
+  letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;
+}
+.card-specs span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--line)}
+.card-link{
+  font-size:.78rem;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:10px;
+  letter-spacing:.13em;text-transform:uppercase;transition:gap .3s var(--ease),color .3s;
+  padding-top:16px;border-top:1px solid var(--line);
+}
+.card-link i{font-size:.72rem;color:var(--brass)}
+.card:hover .card-link{color:var(--brass)}
+.card-link:hover{gap:15px}
+
+/* ============================================================
+   CAPABILITIES / WHY US
+   ============================================================ */
+.why{background:var(--navy-900);color:#fff;position:relative;overflow:hidden}
+.why::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(200,149,47,.10);filter:blur(120px);top:-140px;right:-120px}
+.why .container{position:relative;z-index:2}
+.why .sec-head h2{color:#fff}
+.why .sec-head p{color:rgba(255,255,255,.7)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.why-card{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--radius-lg);padding:40px 34px;transition:.4s var(--ease);
+}
+.why-card:hover{background:rgba(255,255,255,.065);transform:translateY(-6px);border-color:rgba(200,149,47,.4)}
+.why-card i{
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  background:var(--brass-soft);color:var(--brass-light);font-size:1.15rem;margin-bottom:26px;
+}
+.why-card h3{color:#fff;font-family:var(--display);font-weight:400;font-size:1.34rem;margin-bottom:13px;letter-spacing:-.02em}
+.why-card p{color:rgba(255,255,255,.62);font-size:.93rem}
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px;counter-reset:s}
+.step{position:relative;padding-top:44px}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-family:var(--display);font-size:3.4rem;font-weight:300;color:var(--ink);opacity:.10;
+  position:absolute;top:-16px;left:0;line-height:1;letter-spacing:-.04em;
+}
+.step-inner{position:relative;border-top:1px solid var(--line);padding-top:28px}
+.step-inner::after{content:"";position:absolute;top:-1px;left:0;width:40px;height:1px;background:var(--brass)}
+.step h3{font-family:var(--display);font-weight:400;font-size:1.28rem;margin-bottom:12px;letter-spacing:-.02em}
+.step p{font-size:.93rem}
+
+/* ============================================================
+   STATEMENT BAND
+   Full-bleed image with the company's own published words. No new
+   claim is made here — the sentence is the firm's own.
+   ============================================================ */
+.statement{position:relative;overflow:hidden;background:var(--navy-900);color:#fff;padding:150px 0}
+.statement__bg{position:absolute;inset:0;z-index:0}
+.statement__bg img{width:100%;height:100%;object-fit:cover;opacity:.26;filter:grayscale(.45)}
+.statement::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse at 30% 40%,rgba(11,18,32,.72),rgba(11,18,32,.94));
+}
+.statement .container{position:relative;z-index:2}
+.statement-inner{max-width:940px}
+.statement .mark{
+  font-family:var(--display);font-size:5rem;line-height:.6;color:var(--brass);
+  opacity:.55;display:block;margin-bottom:16px;
+}
+.statement blockquote{
+  font-family:var(--display);font-weight:300;font-size:clamp(1.6rem,3.5vw,2.9rem);
+  line-height:1.32;letter-spacing:-.02em;color:#fff;
+}
+.statement blockquote em{font-style:italic;color:var(--brass-light)}
+.statement figcaption{
+  margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);
+  font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);font-weight:600;font-family:var(--ui);
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:225px;gap:18px}
+.gallery figure{
+  overflow:hidden;border-radius:var(--radius);position:relative;background:var(--surface-3);cursor:pointer;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.gallery figure:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery figure:nth-child(6){grid-column:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.gallery figure:hover img{transform:scale(1.07)}
+/* Captions stay legible at rest and lift on hover — a gallery, not a puzzle. */
+.gallery figcaption{
+  position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;color:#fff;
+  font-family:var(--ui);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(transparent,rgba(11,18,32,.88));
+  opacity:.86;transform:translateY(4px);
+  transition:opacity .4s var(--ease),transform .4s var(--ease);
+}
+.gallery figure:hover figcaption{opacity:1;transform:none}
+.gallery figure:nth-child(1) figcaption{font-size:.82rem;padding:56px 26px 24px}
+
+/* ============================================================
+   CREDENTIALS / TRUST
+   Built only from verifiable registration and business data.
+   ============================================================ */
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cred{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:40px 34px}
+.cred .badge-ico{
+  width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:var(--brass-soft);color:var(--brass);font-size:1.25rem;margin-bottom:20px;
+}
+.cred h3{font-family:var(--display);font-weight:400;font-size:1.32rem;margin-bottom:12px;letter-spacing:-.02em}
+.cred p{font-size:.92rem;margin-bottom:14px}
+.cred .datum{
+  display:inline-block;font-family:'Sora',sans-serif;font-size:.86rem;font-weight:600;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--line);padding:7px 13px;border-radius:8px;
+  letter-spacing:.01em;
+}
+.cred-note{
+  margin-top:34px;text-align:center;font-size:.86rem;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:24px;
+}
+
+/* ============================================================
+   ENQUIRY / CONTACT
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:start}
+.info-list{display:grid;gap:14px;margin:30px 0 28px}
+.info{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;transition:.3s var(--ease)}
+.info:hover{border-color:var(--brass);transform:translateX(4px)}
+.info i{width:44px;height:44px;border-radius:12px;background:var(--brass-soft);color:var(--brass);display:grid;place-items:center;flex-shrink:0}
+.info .k{font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.info .v{font-family:'Sora',sans-serif;color:var(--ink);font-weight:600;font-size:.98rem;line-height:1.5;word-break:break-word}
+
+.map-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);height:230px}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(.25)}
+
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:46px 42px;box-shadow:var(--shadow)}
+.form-card h3{font-family:var(--display);font-weight:400;font-size:1.75rem;margin-bottom:10px;letter-spacing:-.02em}
+.form-card>p{font-size:.94rem;margin-bottom:26px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;font-family:'Inter',sans-serif;font-size:.94rem;color:var(--ink);
+  padding:12px 15px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);
+  transition:.25s var(--ease);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--brass);background:#fff;box-shadow:0 0 0 4px var(--brass-soft);
+}
+.field textarea{resize:vertical;min-height:104px}
+.form-note{font-size:.8rem;color:var(--muted);margin-top:14px;text-align:center}
+.form-ok{
+  display:none;margin-top:16px;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.35);
+  color:#137a3d;font-size:.9rem;font-weight:600;padding:13px 16px;border-radius:10px;
+}
+.form-ok.show{display:block}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:linear-gradient(120deg,var(--navy-800),var(--navy-600));color:#fff;padding:86px 0}
+.cta-band .container{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.cta-band h2{color:#fff;font-family:var(--display);font-weight:300;font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:12px;letter-spacing:-.025em}
+.cta-band p{color:rgba(255,255,255,.72);max-width:520px}
+.cta-band .acts{display:flex;gap:13px;flex-wrap:wrap}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--navy-900);color:rgba(255,255,255,.62);padding:74px 0 0;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:50px}
+.footer h4{color:#fff;font-size:.95rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px}
+.footer .brand-text b{color:#fff}
+.footer .brand-text small{color:var(--brass)}
+.foot-about{margin-top:18px;max-width:340px}
+.foot-links li{margin-bottom:11px}
+.foot-links a{transition:.22s}
+.foot-links a:hover{color:var(--brass-light);padding-left:5px}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;color:#fff;transition:.28s var(--ease)}
+.socials a:hover{background:var(--brass);transform:translateY(-3px)}
+.foot-contact li{display:flex;gap:11px;margin-bottom:14px;align-items:flex-start}
+.foot-contact i{color:var(--brass);margin-top:5px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.09);padding:22px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.85rem}
+
+/* ---------- Floating actions ---------- */
+.fab{position:fixed;right:20px;bottom:22px;z-index:950;display:flex;flex-direction:column;gap:11px}
+.fab a,.fab button{
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.25rem;
+  border:0;cursor:pointer;box-shadow:var(--shadow);transition:.28s var(--ease);
+}
+.fab .wa{background:#25d366}
+.fab .call{background:var(--navy-800)}
+.fab .top{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:1rem;opacity:0;pointer-events:none}
+.fab .top.show{opacity:1;pointer-events:auto}
+.fab a:hover,.fab button:hover{transform:scale(1.08)}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(8,13,24,.93);display:none;place-items:center;padding:26px}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(1000px,92vw);max-height:86vh;border-radius:var(--radius);object-fit:contain}
+.lightbox .x{position:absolute;top:22px;right:24px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:0;font-size:1.2rem;cursor:pointer}
+
+/* ============================================================
+   MOTION SYSTEM
+   Restrained, industrial: short travel, soft easing, no bounce.
+   Every reveal reads as "settling into place", never as a effect.
+   ============================================================ */
+
+/* Scroll reveal — direction variants, staggered via --d */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .78s var(--ease),transform .78s var(--ease);
+  transition-delay:var(--d,0ms);will-change:opacity,transform;
+}
+.reveal-l{transform:translateX(-34px)}
+.reveal-r{transform:translateX(34px)}
+.reveal-scale{transform:scale(.955)}
+.reveal.in{opacity:1;transform:none}
+
+/* Hero entrance — plays once on load, staggered down the column */
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes frameIn{from{opacity:0;transform:translateY(34px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes floatIn{from{opacity:0;transform:translateY(16px) translateX(-14px)}to{opacity:1;transform:none}}
+.hero-badge,.hero h1,.hero-lead,.hero-actions,.hero-stats{opacity:0;animation:riseIn .85s var(--ease) forwards}
+.hero-badge{animation-delay:.10s}
+.hero h1{animation-delay:.20s}
+.hero-lead{animation-delay:.32s}
+.hero-actions{animation-delay:.44s}
+.hero-stats{animation-delay:.56s}
+.hero-frame{opacity:0;animation:frameIn 1s var(--ease) .30s forwards}
+.hero-float{opacity:0;animation:floatIn .8s var(--ease) .85s forwards}
+
+/* Slow drift on the hero backdrop — barely perceptible, adds depth */
+@keyframes heroDrift{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.4%,-1.2%,0)}}
+.hero::before{animation:heroDrift 28s ease-in-out infinite alternate}
+
+/* Images settle in once decoded, instead of popping */
+.img-fade{opacity:0;transform:scale(1.03);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.img-fade.loaded{opacity:1;transform:none}
+
+/* Button micro-interaction: icon leads the way on hover */
+.btn i{transition:transform .3s var(--ease)}
+.btn:hover i{transform:translateX(3px)}
+.btn-primary i,.btn-wa i,.btn-dark i{transition:transform .3s var(--ease)}
+
+/* Nav link underline grows from the left */
+.nav-links a::after{
+  content:"";position:absolute;left:15px;right:15px;bottom:4px;height:2px;
+  background:var(--brass);transform:scaleX(0);transform-origin:left;
+  transition:transform .32s var(--ease);border-radius:2px;
+}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+
+/* Card hover — a brass rule draws under the action line, and the image
+   gradient deepens. The gradient is always present so the overlaid
+   category label and index numeral stay legible on any photograph. */
+.card{position:relative}
+.card-img::before{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(to top,rgba(11,18,32,.55),rgba(11,18,32,.10) 42%,rgba(11,18,32,.22));
+  opacity:.9;transition:opacity .5s var(--ease);
+}
+.card:hover .card-img::before{opacity:1}
+.card-link{position:relative}
+.card-link::after{
+  content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--brass);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);
+}
+.card:hover .card-link::after{transform:scaleX(1)}
+
+/* Capability + fact tiles */
+.why-card i{transition:transform .45s var(--ease),background .35s}
+.why-card:hover i{transform:translateY(-3px) rotate(-4deg);background:rgba(200,149,47,.20)}
+.fact{position:relative}
+.fact::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brass);
+  transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ease);
+}
+.fact:hover::before{transform:scaleY(1)}
+.fact i{transition:transform .4s var(--ease)}
+.fact:hover i{transform:translateY(-2px)}
+
+/* Process connector line draws in as the step reveals */
+.step-inner::after{transition:width .7s var(--ease) .25s}
+.step .step-inner::after{width:0}
+.step.in .step-inner::after{width:40px}
+
+/* Gallery tiles */
+.gallery figure::after{
+  content:"\f00e";font-family:"Font Awesome 6 Free";font-weight:900;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);
+  color:#fff;font-size:1.15rem;opacity:0;transition:opacity .35s var(--ease),transform .35s var(--ease);
+  text-shadow:0 2px 12px rgba(0,0,0,.5);pointer-events:none;z-index:2;
+}
+.gallery figure:hover::after{opacity:.92;transform:translate(-50%,-50%) scale(1)}
+
+/* Floating action buttons: gentle attention ring on the WhatsApp button */
+@keyframes waRing{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.fab .wa{animation:waRing 3.4s ease-out infinite}
+.fab .wa:hover{animation-play-state:paused}
+
+/* Form fields lift slightly on focus */
+.field input,.field select,.field textarea{transition:.25s var(--ease),transform .25s var(--ease)}
+.field input:focus,.field select:focus,.field textarea:focus{transform:translateY(-1px)}
+
+/* Credential tiles (trust section) */
+.cred{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.cred:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brass)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  :root{--gap-sec:104px}
+  .hero{min-height:0;padding-top:96px}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:64px}
+  .hero-visual{max-width:440px;margin-inline:auto;justify-self:center}
+  .hero-cue{display:none}
+  .about-media{max-width:500px;margin-inline:auto}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .gallery figure:nth-child(1),.gallery figure:nth-child(6){grid-column:span 2;grid-row:span 1}
+  .statement{padding:110px 0}
+  .prod-grid{gap:46px 28px}
+}
+@media (max-width:880px){
+  /* The panel stays within the viewport and fades in. Parking it off-screen
+     with translateX(100%) made a fixed element overhang the right edge,
+     which browsers count in scrollWidth — that was 310px of stray
+     horizontal scroll on every mobile page load. */
+  .nav-links{
+    position:fixed;top:0;right:0;height:100dvh;width:min(310px,84vw);background:#fff;
+    flex-direction:column;align-items:stretch;gap:4px;padding:96px 22px 30px;
+    box-shadow:-14px 0 44px rgba(16,26,46,.18);
+    /* Scaling inward (never outward) keeps every frame inside the viewport. */
+    opacity:0;visibility:hidden;transform:scale(.985);transform-origin:100% 50%;
+    transition:opacity .3s var(--ease),transform .38s var(--ease),visibility 0s .38s;
+    z-index:940;
+  }
+  .nav-links.open{
+    opacity:1;visibility:visible;transform:none;
+    transition:opacity .3s var(--ease),transform .38s var(--ease),visibility 0s;
+  }
+  .nav-links a{padding:14px 16px;font-size:1rem;border-bottom:1px solid var(--line);border-radius:0}
+  .burger{display:grid;place-items:center;z-index:960}
+  .nav-cta .btn{display:none}
+  .topbar-left span:nth-child(3){display:none}
+}
+@media (max-width:700px){
+  :root{--gap-sec:78px}
+  .hero{padding:70px 0 0}
+  .hero-grid{padding-bottom:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:26px 0}
+  .hero-stats>div+div{padding-left:0}
+  .hero-stats>div+div::before{display:none}
+  .hero-stats>div:nth-child(even){padding-left:20px}
+  .hero-stats>div:nth-child(even)::before{display:block;content:"";position:absolute;left:0;top:2px;bottom:6px;width:1px;background:rgba(255,255,255,.10)}
+  .hero-float{left:10px;bottom:12px;padding:12px 15px}
+  .hero-visual::before{inset:14px -14px -14px 14px}
+  .frow{grid-template-columns:1fr;gap:0}
+  .about-media{max-width:none}
+  .about-media::before{inset:-14px 14px 14px -14px}
+  .about-media .stack{display:none}
+  .since-chip{left:10px;top:10px;padding:14px 18px}
+  .form-card{padding:32px 24px}
+  .fact{padding:30px 26px}
+  .cred{padding:32px 26px}
+  .why-card{padding:32px 26px}
+  .statement{padding:84px 0}
+  .prod-grid{gap:44px 22px}
+  .filters{gap:20px 22px;justify-content:flex-start}
+  .sec-head{margin-bottom:48px}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .cta-band{padding:64px 0}
+  .cta-band .container{flex-direction:column;align-items:flex-start}
+  .topbar .container{justify-content:center;text-align:center}
+  .topbar-left{justify-content:center;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  /* Anything that starts hidden and relies on motion to appear must be
+     shown outright — never left invisible when animation is suppressed. */
+  .reveal,.hero-badge,.hero h1,.hero-lead,.hero-actions,.hero-stats,
+  .hero-frame,.hero-float,.img-fade{opacity:1!important;transform:none!important}
+  .step .step-inner::after{width:40px}
+  /* The ticker and scroll cue exist only as motion — retire them quietly. */
+  .ticker,.hero-cue{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================================
+     TOP UTILITY BAR — location, GST and establishment year (from the
+     company's own published business record)
+     ========================================================== -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span><i class="fa-solid fa-location-dot"></i>Kabir Nagar, Sekhonwal Road, Ludhiana &ndash; 141008</span>
+      <span><i class="fa-solid fa-certificate"></i>GST No. 03ABLPJ0347H1ZZ</span>
+      <span><i class="fa-solid fa-industry"></i>Manufacturer since 1990</span>
+    </div>
+    <div class="topbar-right">
+      <!-- PLACEHOLDER: replace with the company's public email address -->
+      <a href="mailto:info@kkknitwearclub.com"><i class="fa-regular fa-envelope"></i> Send Email</a>
+      <a href="tel:+917942802251"><i class="fa-solid fa-phone"></i> 07942802251</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================
+     HEADER
+     ========================================================== -->
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#top" class="brand">
+      <!-- PLACEHOLDER LOGO: swap this div for <img src="images/logo.png" ...> -->
+      <div class="brand-mark">KK</div>
+      <div class="brand-text">
+        <b>K.K Knitwear Club</b>
+        <small>Est. 1990 &middot; Ludhiana</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#products">Fabrics</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#process">Process</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="#enquiry" class="btn btn-primary"><i class="fa-solid fa-file-lines"></i> Get a Quote</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================
+     HERO
+     ========================================================== -->
+<section class="hero" id="top">
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-year" aria-hidden="true">1990</div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge">Manufacturer &middot; Ludhiana, Punjab</span>
+        <h1>Polyester &amp; knitted fabrics, <em>manufactured in Ludhiana</em> since 1990.</h1>
+        <p class="hero-lead">
+          We manufacture polyester, knitted, sportswear, terry, dot knit and mesh fabrics, supplied
+          in bulk to garment manufacturers, apparel brands, wholesalers and export houses. Three
+          decades of the same commitment: sound quality and transparent dealing on every order.
+        </p>
+        <div class="hero-actions">
+          <a href="#enquiry" class="btn btn-primary"><i class="fa-solid fa-clipboard-list"></i> Request a Quotation</a>
+          <a href="#products" class="btn btn-ghost"><i class="fa-solid fa-layer-group"></i> View Fabric Range</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num" data-count="35" data-suffix="+">0</div><div class="lbl">Years of Manufacturing</div></div>
+          <div><div class="num" data-count="15">0</div><div class="lbl">Fabric Varieties</div></div>
+          <div><div class="num">11&ndash;25</div><div class="lbl">Team Strength</div></div>
+          <div><div class="num"><span>₹1.5&ndash;5</span></div><div class="lbl">Cr Annual Turnover</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="assets/polyester-fabrics.webp" alt="Polyester knitted fabric manufactured by K.K Knitwear Club, shown in multiple shades">
+        </div>
+        <div class="hero-float">
+          <i class="fa-solid fa-building-flag"></i>
+          <div>
+            <b>Direct from the Manufacturer</b>
+            <small>Kabir Nagar, Ludhiana &mdash; Punjab</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <!-- Product-name ticker: every entry is a category we actually produce. -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Polyester Fabric</span><span>Knitted Fabric</span><span>Sportswear Fabric</span><span>Terry Fabric</span><span>Dot Knit Fabric</span><span>Mesh Fabric</span><span>Dotted Fabric</span><span>Bon Patti</span><span>Surplus Fabric</span>
+      <span>Polyester Fabric</span><span>Knitted Fabric</span><span>Sportswear Fabric</span><span>Terry Fabric</span><span>Dot Knit Fabric</span><span>Mesh Fabric</span><span>Dotted Fabric</span><span>Bon Patti</span><span>Surplus Fabric</span>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<div class="trustbar">
+  <div class="container">
+    <span><i class="fa-solid fa-award"></i> Established 1990</span>
+    <span><i class="fa-solid fa-circle-check"></i> GST Registered since 01-07-2017</span>
+    <span><i class="fa-solid fa-industry"></i> Nature of Business: Manufacturer</span>
+    <span><i class="fa-solid fa-handshake"></i> Proprietorship Firm</span>
+    <span><i class="fa-solid fa-boxes-stacked"></i> Bulk &amp; Surplus Supply</span>
+  </div>
+</div>
+
+<!-- ==========================================================
+     ABOUT
+     ========================================================== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media reveal reveal-l">
+        <img src="assets/location.webp" alt="Circular knitting machines and yarn cones on the K.K Knitwear Club production floor, Ludhiana">
+        <img class="stack" src="assets/warehouse.webp" alt="Fabric rolls and packed bales stored at the K.K Knitwear Club unit">
+        <div class="since-chip"><b>1990</b><small>Established</small></div>
+      </div>
+
+      <div class="about-text reveal reveal-r">
+        <span class="eyebrow">About the Company</span>
+        <h2 class="display" style="font-size:clamp(2.1rem,4.4vw,3.2rem);margin-bottom:22px">A Ludhiana knitting house, built over three decades.</h2>
+        <p>
+          Established in 1990, <strong>K.K Knitwear Club</strong> is a manufacturer of Polyester Fabric,
+          Knitted Fabric, Sportswear Fabric, Terry Fabric, Baby Blanket and Jacket Fabrics, Dot Knit
+          Fabrics, Polyester Knitted Fabric and Dotted Fabric, operating from Kabir Nagar, Ludhiana.
+          We supply fabric in bulk &mdash; to garment manufacturers, apparel brands, wholesalers and
+          export houses.
+        </p>
+        <p>
+          Our work is directed towards one end: meeting what the customer actually asked for, in
+          quality and in specification. We hold to moral business policies and complete transparency
+          in every transaction &mdash; the reason a good part of our business continues to come from
+          buyers we have supplied for years.
+        </p>
+        <ul class="about-points">
+          <li><i class="fa-solid fa-check"></i> A fabric manufacturer, dealing with buyers directly</li>
+          <li><i class="fa-solid fa-check"></i> Fifteen fabric varieties in regular production</li>
+          <li><i class="fa-solid fa-check"></i> Bulk supply alongside ready surplus stock lots</li>
+          <li><i class="fa-solid fa-check"></i> Transparent dealing on pricing, quality and paperwork</li>
+        </ul>
+
+        <div class="founder">
+          <!-- PLACEHOLDER IMAGE: no photograph of the proprietor was supplied in
+               assets/. Drop one in as assets/avnish-jain.jpg and swap the src below. -->
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Mr. Avnish Jain, Proprietor">
+          <div>
+            <b>Mr. Avnish Jain</b>
+            <small>Proprietor &mdash; whose continual backing and direction have been central to the firm&rsquo;s growth.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     COMPANY FACTSHEET — preserved verbatim from the existing site
+     ========================================================== -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="sec-head center reveal" data-index="01">
+      <span class="eyebrow">Company Profile</span>
+      <h2>Our registered business details</h2>
+      <p>The particulars a procurement team needs to open a vendor file &mdash; stated plainly, in one place.</p>
+    </div>
+    <div class="facts">
+      <div class="fact reveal"><i class="fa-solid fa-industry"></i><div class="k">Nature of Business</div><div class="v">Manufacturer</div></div>
+      <div class="fact reveal"><i class="fa-solid fa-users"></i><div class="k">Total Employees</div><div class="v">11 to 25 People</div></div>
+      <div class="fact reveal"><i class="fa-solid fa-calendar-check"></i><div class="k">GST Registration Date</div><div class="v">01-07-2017</div></div>
+      <div class="fact reveal"><i class="fa-solid fa-scale-balanced"></i><div class="k">Legal Status of Firm</div><div class="v">Proprietorship</div></div>
+      <div class="fact reveal"><i class="fa-solid fa-chart-line"></i><div class="k">Annual Turnover</div><div class="v">₹1.5 &ndash; 5 Cr</div></div>
+      <div class="fact reveal"><i class="fa-solid fa-receipt"></i><div class="k">GST Number</div><div class="v">03ABLPJ0347H1ZZ</div></div>
+      <div class="fact reveal"><i class="fa-solid fa-award"></i><div class="k">Year of Establishment</div><div class="v">1990</div></div>
+      <div class="fact reveal"><i class="fa-solid fa-location-dot"></i><div class="k">Manufacturing Location</div><div class="v">Ludhiana, Punjab, India</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PRODUCTS — all 16 categories from the existing site
+     ========================================================== -->
+<section class="section" id="products">
+  <div class="container">
+    <div class="sec-head center reveal" data-index="02">
+      <span class="eyebrow">Our Fabrics</span>
+      <h2>Fifteen fabric varieties, one manufacturer</h2>
+      <p>From everyday polyester and knitted fabrics to specialty dot knit, terry and mesh constructions &mdash; supplied by the roll to apparel manufacturers, export houses and wholesalers.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all">All Fabrics</button>
+      <button data-f="knit">Knitted &amp; Polyester</button>
+      <button data-f="sports">Sportswear</button>
+      <button data-f="special">Specialty</button>
+      <button data-f="home">Furnishing &amp; Surplus</button>
+    </div>
+
+    <!-- NOTE ON IMAGES: every card below uses a placeholder photo.
+         Replace only the src of each <img> with the real product photo
+         (recommended 800×600, 4:3). Do not change classes or structure. -->
+    <div class="prod-grid" id="prodGrid">
+
+      <article class="card reveal" data-cat="knit">
+        <div class="card-img">
+          <span class="card-tag">Core Range</span>
+          <img src="assets/polyester-fabrics.webp" alt="Polyester Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Polyester Fabric</h3>
+          <p>Our core range, including 140 GSM plain polyester. Suitable for apparel manufacturers producing casualwear, uniforms and everyday knitted garments.</p>
+          <div class="card-specs"><span>140 GSM+</span><span>Plain</span><span>By the Roll</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="knit">
+        <div class="card-img">
+          <span class="card-tag">Core Range</span>
+          <img src="assets/knitted-fabric.webp" alt="Knitted Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Knitted Fabric</h3>
+          <p>General-purpose knitted fabric supplied in bulk to garment units producing t-shirts, innerwear and casualwear.</p>
+          <div class="card-specs"><span>Knitted</span><span>Bulk Lots</span><span>Apparel Use</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="sports">
+        <div class="card-img">
+          <span class="card-tag">Sportswear</span>
+          <img src="assets/sportswear-fabric.webp" alt="Sportswear Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Sportswear Fabric</h3>
+          <p>Suitable for apparel manufacturers producing activewear, track suits, jerseys and other knitted sportswear.</p>
+          <div class="card-specs"><span>Activewear</span><span>Track Suits</span><span>Jerseys</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="knit">
+        <div class="card-img">
+          <span class="card-tag">Core Range</span>
+          <img src="assets/polyester-knitted-fabric.webp" alt="Polyester Knitted Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Polyester Knitted Fabric</h3>
+          <p>Polyester-based knits including POLO Matty &mdash; used by manufacturers of polo shirts, uniforms and corporate apparel.</p>
+          <div class="card-specs"><span>Polo Matty</span><span>Uniforms</span><span>Bulk Lots</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="special">
+        <div class="card-img">
+          <span class="card-tag">Specialty</span>
+          <img src="assets/babyblanket-fabric.webp" alt="Baby Blanket and Jacket Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Baby Blanket &amp; Jacket Fabric</h3>
+          <p>Soft, lofty fabric supplied to manufacturers of infant blankets, winter jacket linings and quilted uppers.</p>
+          <div class="card-specs"><span>Soft Hand</span><span>Winterwear</span><span>Lining</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="home">
+        <div class="card-img">
+          <span class="card-tag">Home</span>
+          <img src="assets/home-furnishing-fabric.webp" alt="Home Furnishing Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Home Furnishing Fabric</h3>
+          <p>Furnishing fabric for makers of upholstery, chair covers, throws and other interior applications.</p>
+          <div class="card-specs"><span>Upholstery</span><span>Covers</span><span>Interiors</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="special">
+        <div class="card-img">
+          <span class="card-tag">Specialty</span>
+          <img src="assets/foma-fabric.webp" alt="Foma Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Foma Fabric</h3>
+          <p>Supplied to manufacturers working on structured garment panels and padded applications.</p>
+          <div class="card-specs"><span>Structured</span><span>Padded Use</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="home">
+        <div class="card-img">
+          <span class="card-tag">Surplus</span>
+          <img src="assets/surplus-fabric.jpg" alt="Surplus Polyester Fabric stock lots">
+        </div>
+        <div class="card-body">
+          <h3>Surplus Fabric</h3>
+          <p>Ready surplus polyester fabric in stock lots, available at competitive rates for immediate lifting.</p>
+          <div class="card-specs"><span>Stock Lot</span><span>Ready Stock</span><span>Best Rate</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="special">
+        <div class="card-img">
+          <span class="card-tag">Trims</span>
+          <img src="assets/bon-patti.webp" alt="Bon Patti knitted tape">
+        </div>
+        <div class="card-body">
+          <h3>Bon Patti</h3>
+          <p>Knitted tape supplied to apparel manufacturers for use in lowers, track pants and track suits.</p>
+          <div class="card-specs"><span>Knitted Tape</span><span>Lowers</span><span>Track Suits</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="special">
+        <div class="card-img">
+          <span class="card-tag">Specialty</span>
+          <img src="assets/dot-knit.jpg" alt="Dot Knit Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Dot Knit Fabric</h3>
+          <p>Textured dot knit construction with a distinctive surface &mdash; suitable for activewear and casual apparel production.</p>
+          <div class="card-specs"><span>Textured</span><span>Activewear</span><span>Casual</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="special">
+        <div class="card-img">
+          <span class="card-tag">Specialty</span>
+          <img src="assets/dotted-fabric.webp" alt="Dotted Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Dotted Fabric</h3>
+          <p>Dotted and waffle constructions, including black dot waffle &mdash; supplied for casual and athleisure apparel manufacturing.</p>
+          <div class="card-specs"><span>Waffle</span><span>Patterned</span><span>Athleisure</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="special">
+        <div class="card-img">
+          <span class="card-tag">Specialty</span>
+          <img src="assets/foam-film-fabric.jpg" alt="Foams, Films and Fabrics">
+        </div>
+        <div class="card-body">
+          <h3>Foams, Films &amp; Fabrics</h3>
+          <p>Foams, films and fabrics supplied together for technical and padded end uses.</p>
+          <div class="card-specs"><span>Composite</span><span>Technical</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="sports">
+        <div class="card-img">
+          <span class="card-tag">Sportswear</span>
+          <img src="assets/mesh-fabric.webp" alt="Mesh Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Mesh Fabric</h3>
+          <p>Open-structure mesh supplied for jerseys, linings and ventilated sportswear panels.</p>
+          <div class="card-specs"><span>Open Structure</span><span>Lining</span><span>Jersey</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="knit">
+        <div class="card-img">
+          <span class="card-tag">Core Range</span>
+          <img src="assets/terry.webp" alt="Terry Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Terry Fabric</h3>
+          <p>Loop and brushed terry in multiple weights &mdash; suitable for manufacturers producing hoodies, sweatshirts and winterwear.</p>
+          <div class="card-specs"><span>Loop</span><span>Brushed</span><span>Winterwear</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="special">
+        <div class="card-img">
+          <span class="card-tag">Specialty</span>
+          <img src="assets/rim-zim.webp" alt="Rim Zim Fabric">
+        </div>
+        <div class="card-body">
+          <h3>Rim Zim Fabric</h3>
+          <p>Lightweight shimmer-finish fabric supplied to apparel brands and manufacturers producing occasion and casual wear.</p>
+          <div class="card-specs"><span>Shimmer</span><span>Lightweight</span><span>Apparel Use</span></div>
+          <a href="#enquiry" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+    </div>
+
+    <p style="text-align:center;margin-top:44px" class="reveal">
+      <a href="#enquiry" class="btn btn-dark"><i class="fa-solid fa-magnifying-glass"></i> Need a fabric not listed here? Tell us</a>
+    </p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CAPABILITIES / WHY CHOOSE US
+     ========================================================== -->
+<section class="section why" id="capabilities">
+  <div class="container">
+    <div class="sec-head center reveal" data-index="03">
+      <span class="eyebrow">Working With Us</span>
+      <h2>What a buyer can expect</h2>
+      <p>We are a manufacturing firm, not a marketplace intermediary. That shapes how we quote, how we supply and how we deal.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-scale"><i class="fa-solid fa-industry"></i><h3>Direct from the Manufacturer</h3><p>Our registered nature of business is manufacturing. You deal with the firm that makes the fabric, not an intermediary passing on an order.</p></div>
+      <div class="why-card reveal reveal-scale"><i class="fa-solid fa-clock-rotate-left"></i><h3>Thirty-Five Years of Continuity</h3><p>The same firm, the same proprietorship, running since 1990 &mdash; through every cycle Ludhiana&rsquo;s textile trade has seen.</p></div>
+      <div class="why-card reveal reveal-scale"><i class="fa-solid fa-layer-group"></i><h3>A Wide Standing Range</h3><p>Fifteen fabric varieties across knitted and polyester constructions, specialty knits, knitted tape and furnishing fabric.</p></div>
+      <div class="why-card reveal reveal-scale"><i class="fa-solid fa-warehouse"></i><h3>Bulk and Surplus Together</h3><p>Regular production for planned requirements, plus surplus polyester stock lots for buyers who need material moving at once.</p></div>
+      <div class="why-card reveal reveal-scale"><i class="fa-solid fa-handshake-angle"></i><h3>Transparent Dealing</h3><p>Moral business policies and complete transparency in every transaction &mdash; the working principle the firm has held to since it began.</p></div>
+      <div class="why-card reveal reveal-scale"><i class="fa-solid fa-location-dot"></i><h3>Inside the Ludhiana Cluster</h3><p>Located at Kabir Nagar, Sekhonwal Road &mdash; within the knitwear cluster buyers already source from, with GST-compliant documentation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROCESS
+     ========================================================== -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="sec-head center reveal" data-index="04">
+      <span class="eyebrow">How We Work</span>
+      <h2>From enquiry to dispatch</h2>
+      <p>A straightforward sequence, so a buyer always knows what the next step is.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-inner"><h3>Share the Requirement</h3><p>Tell us the fabric, the quantity and the specification you are working to &mdash; by phone, email or WhatsApp.</p></div></div>
+      <div class="step reveal"><div class="step-inner"><h3>Quotation</h3><p>We confirm what we can supply against your requirement and come back to you with a rate.</p></div></div>
+      <div class="step reveal"><div class="step-inner"><h3>Order Confirmation</h3><p>Terms and quantities are agreed in writing, with GST documentation raised in the firm&rsquo;s name.</p></div></div>
+      <div class="step reveal"><div class="step-inner"><h3>Supply</h3><p>Your lot is packed and dispatched from our Ludhiana premises, with the paperwork complete.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     STATEMENT BAND
+     The quoted sentence is the company's own wording, carried over
+     from the existing website. Nothing here is a new claim.
+     ========================================================== -->
+<section class="statement">
+  <div class="statement__bg" aria-hidden="true">
+    <img src="assets/packaging.webp" alt="">
+  </div>
+  <div class="container">
+    <figure class="statement-inner reveal">
+      <span class="mark" aria-hidden="true">&ldquo;</span>
+      <blockquote>
+        We follow moral business policies and <em>crystal-pure transparency</em>
+        in all our transactions, to keep healthy relations with our customers.
+      </blockquote>
+      <figcaption>K.K Knitwear Club &middot; Manufacturing in Ludhiana since 1990</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==========================================================
+     SHOWCASE GALLERY (preserved from existing site)
+     ========================================================== -->
+<section class="section section--tint" id="gallery">
+  <div class="container">
+    <div class="sec-head center reveal" data-index="05">
+      <span class="eyebrow">Showcase Gallery</span>
+      <h2>Our material and our premises</h2>
+      <p>A look at the fabrics we produce and the place they come from. Select any image to view it larger.</p>
+    </div>
+    <!-- Company photographs: production floor, storage, fabric textures and
+         packed dispatch. Layout is fixed — the first tile is intentionally large. -->
+    <div class="gallery">
+      <figure class="reveal reveal-scale"><img src="assets/location.webp" alt="Circular knitting machines and yarn cones on the production floor in Ludhiana"><figcaption>Our knitting floor, Ludhiana</figcaption></figure>
+      <figure class="reveal reveal-scale"><img src="assets/warehouse.webp" alt="Fabric rolls and packed bales stored at the unit"><figcaption>Fabric rolls in store</figcaption></figure>
+      <figure class="reveal reveal-scale"><img src="assets/polyester-fabrics.webp" alt="Polyester fabric in a range of shades"><figcaption>Polyester shade range</figcaption></figure>
+      <figure class="reveal reveal-scale"><img src="assets/dot-knit.jpg" alt="Close-up of dot knit fabric texture"><figcaption>Dot knit texture</figcaption></figure>
+      <figure class="reveal reveal-scale"><img src="assets/terry.webp" alt="Close-up of terry fabric"><figcaption>Terry fabric</figcaption></figure>
+      <figure class="reveal reveal-scale"><img src="assets/packaging.webp" alt="Fabric rolls packed and ready for dispatch"><figcaption>Packed &amp; ready for dispatch</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CREDENTIALS / TRUST
+     Every item below is drawn from the company's own published
+     business record. No customer reviews or testimonials are shown,
+     as none are published by the company.
+     ========================================================== -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head center reveal" data-index="06">
+      <span class="eyebrow">Credentials</span>
+      <h2>Grounds for doing business with us</h2>
+      <p>No claims we cannot evidence &mdash; only what stands on our registration record and our trading history.</p>
+    </div>
+
+    <div class="creds">
+      <div class="cred reveal">
+        <div class="badge-ico"><i class="fa-solid fa-calendar-days"></i></div>
+        <h3>Trading since 1990</h3>
+        <p>The firm has operated continuously under the same name for more than three decades in Ludhiana&rsquo;s knitwear industry.</p>
+        <span class="datum">Year of establishment: 1990</span>
+      </div>
+
+      <div class="cred reveal">
+        <div class="badge-ico"><i class="fa-solid fa-receipt"></i></div>
+        <h3>GST Registered</h3>
+        <p>Registered under GST since July 2017, with tax-compliant invoicing available on every supply.</p>
+        <span class="datum">GSTIN 03ABLPJ0347H1ZZ &middot; 01-07-2017</span>
+      </div>
+
+      <div class="cred reveal">
+        <div class="badge-ico"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h3>Proprietorship Firm</h3>
+        <p>A single owner accountable for the business, so decisions on an order are taken by the person responsible for it.</p>
+        <span class="datum">Proprietor: Mr. Avnish Jain</span>
+      </div>
+
+      <div class="cred reveal">
+        <div class="badge-ico"><i class="fa-solid fa-industry"></i></div>
+        <h3>Registered as a Manufacturer</h3>
+        <p>Our declared nature of business is manufacturing &mdash; fabric produced on our own account, not bought in and resold.</p>
+        <span class="datum">Nature of business: Manufacturer</span>
+      </div>
+
+      <div class="cred reveal">
+        <div class="badge-ico"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Established Order Volumes</h3>
+        <p>An annual turnover in the ₹1.5&ndash;5 crore range, handled by a team of 11 to 25 people.</p>
+        <span class="datum">₹1.5&ndash;5 Cr &middot; 11&ndash;25 employees</span>
+      </div>
+
+      <div class="cred reveal">
+        <div class="badge-ico"><i class="fa-solid fa-circle-check"></i></div>
+        <h3>Independently Verified</h3>
+        <p>Our business details have been verified by IndiaMART under its TrustSEAL programme, with payment protection on transactions made there.</p>
+        <span class="datum">TrustSEAL Verified &middot; Payment Protected</span>
+      </div>
+    </div>
+
+    <p class="cred-note reveal">
+      Buyer references can be provided on request against a specific enquiry.
+    </p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CONTACT + ENQUIRY FORM
+     ========================================================== -->
+<section class="section section--tint" id="contact">
+  <div class="container">
+    <div class="sec-head reveal" data-index="07">
+      <span class="eyebrow">Contact Us</span>
+      <h2>Tell us what you are looking for</h2>
+      <p>Send us your fabric requirement &mdash; type, quantity and specification &mdash; and we will revert with what we can supply and at what rate.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal reveal-l">
+        <div class="info-list">
+          <div class="info">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <div class="k">Factory &amp; Office</div>
+              <div class="v">Street No. 1, K.K Knitwear Club, Kabir Nagar, Sekhonwal Road, Ludhiana &ndash; 141008, Punjab, India</div>
+            </div>
+          </div>
+          <div class="info">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <div class="k">Call Us</div>
+              <!-- PLACEHOLDER: swap for the direct mobile number if preferred -->
+              <div class="v"><a href="tel:+917942802251">07942802251</a><br><span style="font-weight:400;font-size:.86rem;color:var(--muted)">Monday to Saturday, business hours</span></div>
+            </div>
+          </div>
+          <div class="info">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <div class="k">WhatsApp</div>
+              <!-- PLACEHOLDER NUMBER: replace 917942802251 with the real WhatsApp business number -->
+              <div class="v"><a href="https://wa.me/917942802251?text=Hello%20K.K%20Knitwear%20Club%2C%20I%20would%20like%20a%20quote%20for%20fabric." target="_blank" rel="noopener">Chat with us instantly</a></div>
+            </div>
+          </div>
+          <div class="info">
+            <i class="fa-regular fa-envelope"></i>
+            <div>
+              <div class="k">Email</div>
+              <!-- PLACEHOLDER: replace with the company's public email address -->
+              <div class="v"><a href="mailto:info@kkknitwearclub.com">info@kkknitwearclub.com</a></div>
+            </div>
+          </div>
+          <div class="info">
+            <i class="fa-solid fa-user-tie"></i>
+            <div>
+              <div class="k">Contact Person</div>
+              <div class="v">Mr. Avnish Jain &mdash; Proprietor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe title="K.K Knitwear Club location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Kabir%20Nagar%20Sekhonwal%20Road%20Ludhiana%20141008&output=embed"></iframe>
+        </div>
+      </div>
+
+      <!-- Enquiry form: front-end only. It opens the user's mail client with a
+           prefilled message — no backend, per project rules. -->
+      <form class="form-card reveal reveal-r" id="enquiry" novalidate>
+        <h3>Request a Quotation</h3>
+        <p>Give us the essentials of your requirement and our team will get back to you with a rate.</p>
+
+        <div class="frow">
+          <div class="field">
+            <label for="f-name">Your Name *</label>
+            <input id="f-name" name="name" type="text" required placeholder="e.g. Rajesh Kumar">
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" placeholder="e.g. Shree Garments">
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="field">
+            <label for="f-phone">Phone / WhatsApp *</label>
+            <input id="f-phone" name="phone" type="tel" required placeholder="+91 ..........">
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" placeholder="you@company.com">
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="field">
+            <label for="f-product">Fabric Required *</label>
+            <select id="f-product" name="product" required>
+              <option value="">Select a fabric</option>
+              <option>Polyester Fabric</option>
+              <option>Knitted Fabric</option>
+              <option>Sportswear Fabric</option>
+              <option>Polyester Knitted Fabric</option>
+              <option>Terry Fabric</option>
+              <option>Dot Knit Fabric</option>
+              <option>Dotted Fabric</option>
+              <option>Mesh Fabric</option>
+              <option>Baby Blanket / Jacket Fabric</option>
+              <option>Foma Fabric</option>
+              <option>Foams, Films &amp; Fabrics</option>
+              <option>Rim Zim Fabric</option>
+              <option>Bon Patti</option>
+              <option>Surplus Fabric</option>
+              <option>Home Furnishing Fabric</option>
+              <option>Other / Not Listed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-qty">Approx. Quantity</label>
+            <input id="f-qty" name="qty" type="text" placeholder="e.g. 2000 kg / 5000 mtr">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Requirement Details</label>
+          <textarea id="f-msg" name="message" placeholder="GSM, shade, width, finish, delivery timeline..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary" style="flex:1;min-width:190px"><i class="fa-regular fa-paper-plane"></i> Send Enquiry</button>
+          <!-- PLACEHOLDER NUMBER: same WhatsApp number as above -->
+          <a href="https://wa.me/917942802251?text=Hello%20K.K%20Knitwear%20Club%2C%20I%20would%20like%20a%20quote%20for%20fabric." target="_blank" rel="noopener" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+
+        <div class="form-ok" id="formOk"><i class="fa-solid fa-circle-check"></i> Thank you! Your email client has opened with the enquiry ready to send.</div>
+        <p class="form-note">Your details are used only to respond to this enquiry.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CTA BAND
+     ========================================================== -->
+<div class="cta-band">
+  <div class="container">
+    <div>
+      <h2>Speak to the manufacturer directly</h2>
+      <p>For rates, availability or a specific fabric requirement, our office is a call or a message away.</p>
+    </div>
+    <div class="acts">
+      <a href="tel:+917942802251" class="btn btn-primary"><i class="fa-solid fa-phone"></i> 07942802251</a>
+      <a href="https://wa.me/917942802251" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================
+     FOOTER
+     ========================================================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">KK</div>
+          <div class="brand-text">
+            <b>K.K Knitwear Club</b>
+            <small>Est. 1990 &middot; Ludhiana</small>
+          </div>
+        </div>
+        <p class="foot-about">
+          Manufacturer of Polyester Fabric, Knitted Fabric, Sportswear Fabric, Terry Fabric,
+          Dot Knit Fabrics and allied knitted materials, operating from Ludhiana, Punjab
+          since 1990.
+        </p>
+        <div class="socials">
+          <!-- PLACEHOLDER LINKS: replace # with the real social profile URLs -->
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/917942802251" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="mailto:info@kkknitwearclub.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul class="foot-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#process">How We Work</a></li>
+          <li><a href="#gallery">Photos</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Our Fabrics</h4>
+        <ul class="foot-links">
+          <li><a href="#products">Polyester Fabric</a></li>
+          <li><a href="#products">Knitted Fabric</a></li>
+          <li><a href="#products">Sportswear Fabric</a></li>
+          <li><a href="#products">Terry Fabric</a></li>
+          <li><a href="#products">Dot Knit Fabrics</a></li>
+          <li><a href="#products">Mesh Fabric</a></li>
+          <li><a href="#products">Surplus Fabric</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Get in Touch</h4>
+        <ul class="foot-contact">
+          <li><i class="fa-solid fa-location-dot"></i><span>Street No. 1, Kabir Nagar, Sekhonwal Road, Ludhiana &ndash; 141008, Punjab</span></li>
+          <li><i class="fa-solid fa-phone"></i><a href="tel:+917942802251">07942802251</a></li>
+          <li><i class="fa-regular fa-envelope"></i><a href="mailto:info@kkknitwearclub.com">info@kkknitwearclub.com</a></li>
+          <li><i class="fa-solid fa-receipt"></i><span>GST: 03ABLPJ0347H1ZZ</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>&copy; <span id="yr">2026</span> K.K Knitwear Club. All Rights Reserved.</span>
+      <span>Nature of Business: Manufacturer &middot; Proprietorship Firm &middot; Ludhiana, Punjab</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating action buttons -->
+<div class="fab">
+  <a class="wa" href="https://wa.me/917942802251?text=Hello%20K.K%20Knitwear%20Club%2C%20I%20would%20like%20a%20quote%20for%20fabric." target="_blank" rel="noopener" aria-label="WhatsApp us"><i class="fa-brands fa-whatsapp"></i></a>
+  <a class="call" href="tel:+917942802251" aria-label="Call us"><i class="fa-solid fa-phone"></i></a>
+  <button class="top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+  <button class="x" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Mobile nav ---------- */
+  var burger = document.getElementById('burger');
+  var links  = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      links.classList.remove('open');
+      burger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      burger.setAttribute('aria-expanded', false);
+    }
+  });
+
+  /* ---------- Header shadow + back-to-top ---------- */
+  var header = document.getElementById('header');
+  var toTop  = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    header.classList.toggle('scrolled', y > 8);
+    toTop.classList.toggle('show', y > 600);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  /* Respect the user's motion preference for every scripted animation. */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Scroll reveal, staggered per container ----------
+     Siblings inside the same grid animate in sequence rather than
+     all at once, which reads as deliberate instead of twitchy.     */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  if(reduced){
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var groups = new Map();
+    revealEls.forEach(function(el){
+      var parent = el.parentElement;
+      if(!groups.has(parent)) groups.set(parent, 0);
+      var idx = groups.get(parent);
+      groups.set(parent, idx + 1);
+      /* Cap the stagger so long grids never leave the last card lagging. */
+      el.style.setProperty('--d', Math.min(idx, 5) * 85 + 'ms');
+    });
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.1, rootMargin:'0px 0px -50px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Images settle in once they finish decoding ---------- */
+  document.querySelectorAll('.card-img img, .gallery img, .about-media img, .hero-frame img').forEach(function(img){
+    if(reduced) return;
+    img.classList.add('img-fade');
+    if(img.complete && img.naturalWidth){ img.classList.add('loaded'); return; }
+    img.addEventListener('load',  function(){ img.classList.add('loaded'); });
+    /* A blocked or missing image must never be left invisible. */
+    img.addEventListener('error', function(){ img.classList.add('loaded'); });
+  });
+
+  /* ---------- Animated stat counters ----------
+     Eased count-up: fast at first, settling at the end. Only elements
+     carrying data-count animate; fixed ranges (11–25, ₹1.5–5 Cr) are
+     static text, since counting a range would misstate it.          */
+  var counted = false;
+  function runCounters(){
+    if(counted) return;
+    counted = true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = parseInt(el.dataset.count, 10);
+      var suffix = el.dataset.suffix || '';
+      if(reduced){ el.textContent = target + suffix; return; }
+      var dur = 1500, start = null;
+      requestAnimationFrame(function tick(ts){
+        if(start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if(p < 1) requestAnimationFrame(tick);
+      });
+    });
+  }
+  var statsEl = document.querySelector('.hero-stats');
+  if(statsEl){
+    var statsIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) runCounters(); });
+    }, {threshold:.4});
+    statsIO.observe(statsEl);
+    /* The hero is above the fold on load, so kick off after its entrance. */
+    setTimeout(runCounters, reduced ? 0 : 700);
+  }
+
+  /* ---------- Product index numerals ----------
+     Numbered in DOM order so the grid reads as a catalogue. Generated
+     here rather than hand-written, so reordering a card can't desync it. */
+  document.querySelectorAll('#prodGrid .card .card-img').forEach(function(box, i){
+    var n = document.createElement('span');
+    n.className = 'idx';
+    n.setAttribute('aria-hidden', 'true');
+    n.textContent = ('0' + (i + 1)).slice(-2);
+    box.appendChild(n);
+  });
+
+  /* ---------- Product filtering ---------- */
+  var filters = document.getElementById('filters');
+  var cards   = Array.prototype.slice.call(document.querySelectorAll('#prodGrid .card'));
+  filters.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    filters.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    var f = btn.dataset.f;
+    var shown = 0;
+    cards.forEach(function(c){
+      var show = (f === 'all' || c.dataset.cat === f);
+      if(!show){ c.style.display = 'none'; return; }
+      c.style.display = '';
+      if(reduced) return;
+      /* Re-run the reveal so the filtered set fades in rather than snapping. */
+      c.classList.remove('in');
+      c.style.setProperty('--d', Math.min(shown++, 5) * 55 + 'ms');
+      void c.offsetWidth;               /* force reflow so the class re-applies */
+      c.classList.add('in');
+    });
+  });
+
+  /* ---------- Active nav link on scroll ---------- */
+  var sections = ['about','products','capabilities','process','gallery','contact'];
+  var navIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      document.querySelectorAll('.nav-links a').forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+      });
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) navIO.observe(el);
+  });
+
+  /* ---------- Gallery lightbox ---------- */
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.gallery img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+
+  /* ---------- Enquiry form (no backend: opens mail client) ---------- */
+  var form = document.getElementById('enquiry');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(form);
+    var required = ['name','phone','product'];
+    for(var i = 0; i < required.length; i++){
+      if(!String(d.get(required[i]) || '').trim()){
+        form.querySelector('[name="' + required[i] + '"]').focus();
+        return;
+      }
+    }
+    var body =
+      'Name: '     + d.get('name')    + '\n' +
+      'Company: '  + (d.get('company') || '-') + '\n' +
+      'Phone: '    + d.get('phone')   + '\n' +
+      'Email: '    + (d.get('email')  || '-') + '\n' +
+      'Product: '  + d.get('product') + '\n' +
+      'Quantity: ' + (d.get('qty')    || '-') + '\n\n' +
+      'Details:\n' + (d.get('message') || '-');
+    /* PLACEHOLDER: replace with the company's real enquiry inbox */
+    window.location.href = 'mailto:info@kkknitwearclub.com'
+      + '?subject=' + encodeURIComponent('Bulk Fabric Enquiry — ' + d.get('product'))
+      + '&body='    + encodeURIComponent(body);
+    document.getElementById('formOk').classList.add('show');
+    form.reset();
+  });
+
+  /* ---------- Footer year ---------- */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -534,6 +534,9 @@ h1,.sec-head h2,.display{
 .field input:focus,.field select:focus,.field textarea:focus{
   outline:none;border-color:var(--brass);background:#fff;box-shadow:0 0 0 4px var(--brass-soft);
 }
+/* One-off cue when "Enquire Now" prefills this select — same look as :focus,
+   without taking focus. Cleared on a timer by the prefill handler. */
+.field select.prefilled{border-color:var(--brass);background:#fff;box-shadow:0 0 0 4px var(--brass-soft)}
 .field textarea{resize:vertical;min-height:104px}
 .form-note{font-size:.8rem;color:var(--muted);margin-top:14px;text-align:center}
 .form-ok{
@@ -1709,6 +1712,37 @@ h1,.sec-head h2,.display{
       void c.offsetWidth;               /* force reflow so the class re-applies */
       c.classList.add('in');
     });
+  });
+
+  /* ---------- "Enquire Now" prefills the fabric dropdown ----------
+     A card's <h3> and its <option> are two hand-maintained copies of the same
+     fabric name and they already differ ("Baby Blanket & Jacket Fabric" vs
+     "Baby Blanket / Jacket Fabric"), so match on a normalised key rather than
+     exact text. The lookup is built from the live <option> list, so adding a
+     fabric needs no change here. No preventDefault: the native #enquiry hash
+     jump (CSS scroll-behavior) still does all the scrolling. */
+  var fabSel = document.getElementById('f-product');
+  var formOk = document.getElementById('formOk');
+  function fabKey(s){ return String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  var fabIndex = {};
+  Array.prototype.slice.call(fabSel.options).forEach(function(opt, i){
+    if(opt.value === '') return;                       /* skip the placeholder */
+    var k = fabKey(opt.textContent);
+    if(!(k in fabIndex)) fabIndex[k] = i;              /* first match wins */
+  });
+  var fabCue;
+  document.getElementById('prodGrid').addEventListener('click', function(e){
+    var link = e.target.closest('.card-link');
+    if(!link) return;
+    var card = link.closest('.card');
+    var h3   = card && card.querySelector('h3');
+    var i    = h3 ? fabIndex[fabKey(h3.textContent)] : undefined;
+    if(i === undefined) return;      /* unknown fabric: leave "Select a fabric" */
+    fabSel.selectedIndex = i;
+    formOk.classList.remove('show'); /* drop a stale success note from a prior send */
+    fabSel.classList.add('prefilled');
+    clearTimeout(fabCue);
+    fabCue = setTimeout(function(){ fabSel.classList.remove('prefilled'); }, 2000);
   });
 
   /* ---------- Active nav link on scroll ---------- */
